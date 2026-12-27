@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digits Recognizer (MNIST 28×28)</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Handwritten Digit Recognizer</h1>
+      <p class="subtitle">
+        Powered by your <strong>MNIST MLPClassifier</strong>. Draw any digit (0–9) below — it is cropped, fitted into <strong>20×20</strong>, centered by mass inside <strong>28×28</strong>, and normalized (0–1).
+      </p>
+    </header>
+
+    <section class="card center">
+      <canvas id="draw-canvas" width="280" height="280" aria-label="Freehand drawing canvas"></canvas>
+      <div class="brush-row">
+        <label for="brush-size">Brush size: <strong id="brush-display">20</strong> px</label>
+        <input id="brush-size" type="range" min="10" max="36" step="1" value="20" />
+      </div>
+      <div class="actions">
+        <button type="button" id="predict-btn">Predict Digit</button>
+        <button type="button" id="clear-btn" class="secondary">Clear</button>
+      </div>
+    </section>
+
+    <section id="result" class="card hidden" aria-live="polite">
+      <div class="result-layout">
+        <div class="result-main">
+          <h2>Predicted Digit</h2>
+          <div id="pred-value" class="big-value">—</div>
+          <p id="pred-conf" class="conf"></p>
+        </div>
+        <div class="preview-wrap">
+          <span class="preview-label">28×28 MNIST input</span>
+          <canvas id="preview-canvas" width="112" height="112" aria-label="28x28 MNIST preview"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section id="error" class="card error hidden" role="alert"></section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
